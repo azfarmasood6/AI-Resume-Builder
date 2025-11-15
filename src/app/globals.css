@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Base Colors - Light Mode */
+  --color-background: #fafafa;
+  --color-foreground: #0a0a0a;
+
+  /* Primary Blue */
+  --color-primary: #3b82f6;
+  --color-primary-foreground: #f8fafc;
+
+  /* Secondary Cyan */
+  --color-secondary: #06b6d4;
+  --color-secondary-foreground: #f8fafc;
+
+  /* Accent Purple */
+  --color-accent: #8b5cf6;
+  --color-accent-foreground: #f8fafc;
+
+  /* Muted Colors */
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+
+  /* Card & Popover */
+  --color-card: #ffffff;
+  --color-card-foreground: #0a0a0a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0a0a0a;
+
+  /* Border & Input */
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #3b82f6;
+
+  /* Destructive */
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #f8fafc;
+
+  /* Chart Colors */
+  --color-chart-1: #3b82f6;
+  --color-chart-2: #06b6d4;
+  --color-chart-3: #8b5cf6;
+  --color-chart-4: #ec4899;
+  --color-chart-5: #10b981;
+
+  /* Radius */
+  --radius: 0.75rem;
+}
+
+/* SUPER BRIGHT Dark Mode - Maximum Visibility */
+.dark {
+  /* Slightly lighter background for better contrast */
+  --color-background: #1e2742;
+  --color-foreground: #f8fafc;
+
+  /* SUPER BRIGHT Primary colors - Maximum visibility */
+  --color-primary: #60a5fa;
+  --color-primary-foreground: #1e293b;
+
+  --color-secondary: #22d3ee;
+  --color-secondary-foreground: #1e293b;
+
+  --color-accent: #a78bfa;
+  --color-accent-foreground: #1e293b;
+
+  /* Bright muted colors */
+  --color-muted: #334155;
+  --color-muted-foreground: #cbd5e1;
+
+  /* Lighter cards */
+  --color-card: #1e293b;
+  --color-card-foreground: #f8fafc;
+  --color-popover: #1e293b;
+  --color-popover-foreground: #f8fafc;
+
+  /* Very visible borders */
+  --color-border: #475569;
+  --color-input: #475569;
+  --color-ring: #60a5fa;
+
+  --color-destructive: #f87171;
+  --color-destructive-foreground: #f8fafc;
+
+  /* Super bright chart colors */
+  --color-chart-1: #60a5fa;
+  --color-chart-2: #22d3ee;
+  --color-chart-3: #a78bfa;
+  --color-chart-4: #f472b6;
+  --color-chart-5: #34d399;
+}
+
+/* Global Styles */
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Custom Gradient Backgrounds */
+@layer utilities {
+  .bg-gradient-blue-purple {
+    background-image: linear-gradient(135deg,
+      #3b82f6 0%,
+      #8b5cf6 100%);
+  }
+
+  .bg-gradient-cyan-blue {
+    background-image: linear-gradient(135deg,
+      #06b6d4 0%,
+      #3b82f6 100%);
+  }
+
+  .bg-gradient-rainbow-ai {
+    background-image: linear-gradient(135deg,
+      #3b82f6 0%,
+      #06b6d4 33%,
+      #8b5cf6 66%,
+      #ec4899 100%);
+  }
+
+  .glass-effect {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass-effect {
+    background-color: rgba(30, 39, 66, 0.7);
+    backdrop-filter: blur(10px);
+    border-width: 1px;
+    border-color: rgba(140, 180, 255, 0.3);
+  }
+}

@@ -1,0 +1,72 @@
+// Optional Local Storage If Needed
+// const [resume, setResume] = useState<Resume>(
+//   // Optional Saving LocalStorage IF NEEDED
+//   //   () => {
+//   //   if (typeof window !== "undefined") {
+//   //     const saved = localStorage.getItem("resume");
+//   //     if (saved) return { ...initialState, ...JSON.parse(saved) };
+//   //   }
+//   //   return initialState;
+//   // }
+//   initialState
+// );
+
+// useEffect(() => {
+//   if (typeof window !== "undefined") {
+//     // localStorage.setItem("resume", JSON.stringify(resume));
+//     const resumeForStorage = {
+//       name: resume.name,
+//       job: resume.job,
+//       address: resume.address,
+//       phone: resume.phone,
+//       email: resume.email,
+//       themeColor: resume.themeColor,
+//     };
+//     localStorage.setItem("resume", JSON.stringify(resumeForStorage));
+//   }
+// }, [resume]);
+
+
+
+// While Using Clerk This Toast Notification Will not be shown here:
+// useEffect(() => {
+//   if (typeof window === "undefined") return;
+//   const referrer = document.referrer;
+//   if (!referrer) return;
+
+//   if (referrer.includes("/sign-in")) {
+//     toast.success("Login successfully");
+//   } else if (referrer.includes("/sign-up")) {
+//     toast.success("Signup successfully");
+//   }
+// }, []);
+
+
+// Optional For Local Storgae Email and Number Forcely in Form we dont need this because we already storing data into local storage
+
+// For Create Resume
+// setResume((prev) => ({
+//   ...prev,
+//   ...result.data,
+//   email: prev.email,
+//   phone: prev.phone,
+// }));
+// const result = await response.json();
+// setResume(result.data);
+
+// For Update Resume
+// setResume((prev) => ({
+    //   ...prev,
+    //   ...result.data,
+    //   email: prev.email,
+    //   phone: prev.phone,
+    // }));
+
+
+// For {Step One Creation} We Dont Need These Fields because if we applying localstorage then we should need to use that other wise not
+
+value={resume?.name || ""}
+value={resume?.job || ""}
+value={resume?.email || ""}
+value={resume?.phone || ""}
+value={resume?.address || ""}

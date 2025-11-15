@@ -1,0 +1,286 @@
+"use client";
+import Link from "next/link";
+import { Button } from "@/components/shadcn-ui/ui/button";
+import { ToggleDarkThemeButton } from "@/components/shadcn-ui/components/ToggleDarkThemeButton";
+import {
+  Brain,
+  Sparkles,
+  Menu,
+  X,
+  Zap,
+  Star,
+  ChevronRight,
+  FileText,
+  Rocket,
+} from "lucide-react";
+import { useState, useEffect } from "react";
+
+export function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-700 ${
+        scrolled
+          ? "bg-white/80 dark:bg-[#0F172A]/95 backdrop-blur-3xl border-b border-primary/30 shadow-2xl shadow-primary/20"
+          : "bg-white/60 dark:bg-[#0F172A]/85 backdrop-blur-2xl border-b border-border/40"
+      }`}
+    >
+      {/* Animated gradient mesh background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 bg-linear-to-r from-primary/8 via-secondary/8 to-accent/8 dark:from-primary/12 dark:via-secondary/12 dark:to-accent/12" />
+        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 dark:bg-primary/20 rounded-full blur-[100px] animate-pulse" />
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-secondary/10 dark:bg-secondary/20 rounded-full blur-[100px] animate-pulse delay-700" />
+      </div>
+
+      <div className="container mx-auto px-4 md:px-6 lg:px-8 relative">
+        <nav className="flex h-20 items-center justify-between">
+          {/* Logo Section - Modern Design */}
+          <Link
+            href="/"
+            className="flex items-center space-x-3 group relative z-10"
+          >
+            <div className="relative">
+              {/* Multi-layer animated glow */}
+              <div className="absolute inset-0 bg-linear-to-r from-primary via-secondary to-accent blur-3xl rounded-full scale-150 opacity-30 group-hover:opacity-60 group-hover:scale-[180%] transition-all duration-1000" />
+              <div className="absolute inset-0 bg-primary/20 dark:bg-primary/40 blur-2xl rounded-full animate-pulse" />
+
+              {/* Icon container with modern styling */}
+              <div className="relative bg-linear-to-br from-primary/20 via-secondary/15 to-accent/20 dark:from-primary/30 dark:via-secondary/25 dark:to-accent/30 p-3.5 rounded-2xl border-2 border-primary/40 dark:border-primary/60 group-hover:border-secondary/70 transition-all duration-700 group-hover:scale-105 group-hover:rotate-6 shadow-2xl shadow-primary/30 dark:shadow-primary/50">
+                <Brain className="h-7 w-7 text-primary dark:text-primary/90 relative z-10 group-hover:text-secondary transition-all duration-500" />
+
+                {/* Floating animated sparkles */}
+                <Sparkles className="h-4 w-4 text-secondary dark:text-secondary/90 absolute -top-1.5 -right-1.5 animate-bounce z-20" />
+                <Star className="h-3 w-3 text-accent dark:text-accent/90 absolute -bottom-1 -left-1 animate-ping z-20" />
+                <Zap className="h-2.5 w-2.5 text-primary dark:text-primary/80 absolute top-0 left-0 animate-pulse z-20 opacity-70" />
+              </div>
+            </div>
+
+            {/* Brand text with subtle styling */}
+            <div className="flex flex-col relative">
+              <span className="font-bold text-xl md:text-2xl text-primary dark:text-cyan-400 group-hover:text-secondary dark:group-hover:text-cyan-300 transition-all duration-700">
+                AI Resume Builder
+              </span>
+              <span className="text-[10px] md:text-xs text-muted-foreground dark:text-cyan-300/70 font-medium tracking-[0.15em] uppercase group-hover:tracking-[0.2em] transition-all duration-500">
+                ✨ Powered by Intelligence
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation - Subtle hover effects */}
+          <div className="hidden lg:flex items-center space-x-1">
+            <NavLink href="/templates" icon={<FileText className="h-4 w-4" />}>
+              Templates
+            </NavLink>
+            <NavLink href="/examples" icon={<Star className="h-4 w-4" />}>
+              Examples
+            </NavLink>
+            <NavLink href="/pricing" icon={<Zap className="h-4 w-4" />}>
+              Pricing
+            </NavLink>
+            <NavLink href="/about" icon={<Rocket className="h-4 w-4" />}>
+              About
+            </NavLink>
+          </div>
+
+          {/* Desktop Actions - Enhanced buttons */}
+          <div className="hidden lg:flex items-center space-x-3">
+            {/* Theme toggle with hover effect */}
+            <div className="hover:scale-105 transition-transform duration-300">
+              <ToggleDarkThemeButton />
+            </div>
+
+            {/* Sign In button with proper hover */}
+            <Button
+              variant="ghost"
+              asChild
+              className="font-medium text-foreground dark:text-cyan-200 hover:text-primary dark:hover:text-cyan-300 hover:bg-primary/10 dark:hover:bg-cyan-500/20 transition-all duration-300 border border-transparent hover:border-primary/30 dark:hover:border-cyan-400/50 rounded-xl hover:scale-105"
+            >
+              <Link href="/signin">Sign In</Link>
+            </Button>
+
+            {/* Create Resume button */}
+            <Button
+              asChild
+              className="relative overflow-hidden group bg-linear-to-r from-primary via-secondary to-primary bg-size-[200%_100%] hover:bg-position-[100%_0] shadow-xl shadow-primary/40 dark:shadow-primary/60 hover:shadow-2xl hover:shadow-secondary/50 dark:hover:shadow-secondary/70 transition-all duration-700 border-2 border-primary/30 dark:border-primary/50 hover:border-secondary/60 dark:hover:border-secondary/80 rounded-xl hover:scale-105"
+            >
+              <Link
+                href="/resume/create"
+                className="flex items-center space-x-2 px-6"
+              >
+                {/* Multi-layer shine effect */}
+                <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 delay-150" />
+
+                <Sparkles className="h-4 w-4 relative z-10 group-hover:rotate-180 group-hover:scale-110 transition-all duration-700" />
+                <span className="relative z-10 font-bold">Create Resume</span>
+                <ChevronRight className="h-4 w-4 relative z-10 group-hover:translate-x-2 transition-transform duration-500" />
+              </Link>
+            </Button>
+          </div>
+
+          {/* Mobile Menu Button - Modern styling */}
+          <div className="flex lg:hidden items-center space-x-2 z-10">
+            <ToggleDarkThemeButton />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle menu"
+              className="relative hover:bg-primary/15 dark:hover:bg-primary/25 hover:border-primary/40 dark:hover:border-primary/60 border border-transparent transition-all duration-500 rounded-xl hover:scale-110"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5 text-primary dark:text-primary/90 transition-transform duration-300 rotate-90" />
+              ) : (
+                <Menu className="h-5 w-5 text-primary dark:text-primary/90 transition-transform duration-300" />
+              )}
+            </Button>
+          </div>
+        </nav>
+      </div>
+
+      {/* Mobile Menu - Modern background */}
+      <div
+        className={`lg:hidden border-t border-primary/30 dark:border-primary/40 backdrop-blur-3xl transition-all duration-700 ease-in-out overflow-hidden ${
+          mobileMenuOpen
+            ? "max-h-[80vh] opacity-100 bg-white/90 dark:bg-[#0F172A]/95"
+            : "max-h-0 opacity-0"
+        }`}
+      >
+        {/* Gradient overlay for mobile */}
+        <div className="absolute inset-0 bg-linear-to-b from-primary/10 via-secondary/5 to-accent/10 dark:from-primary/15 dark:via-secondary/10 dark:to-accent/15 pointer-events-none" />
+
+        <div className="container mx-auto px-4 py-6 space-y-2 relative">
+          <MobileNavLink
+            href="/templates"
+            icon={<FileText className="h-4 w-4" />}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Templates
+          </MobileNavLink>
+          <MobileNavLink
+            href="/examples"
+            icon={<Star className="h-4 w-4" />}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Examples
+          </MobileNavLink>
+          <MobileNavLink
+            href="/pricing"
+            icon={<Zap className="h-4 w-4" />}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Pricing
+          </MobileNavLink>
+          <MobileNavLink
+            href="/about"
+            icon={<Rocket className="h-4 w-4" />}
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            About
+          </MobileNavLink>
+
+          <div className="pt-4 mt-4 border-t border-primary/30 dark:border-cyan-400/40 space-y-3">
+            <Button
+              variant="outline"
+              asChild
+              className="w-full justify-center font-semibold border-primary/40 dark:border-cyan-400/60 hover:border-primary dark:hover:border-cyan-400/90 hover:bg-primary/15 dark:hover:bg-cyan-500/25 text-primary dark:text-cyan-200 transition-all duration-500 rounded-xl"
+            >
+              <Link href="/signin" onClick={() => setMobileMenuOpen(false)}>
+                Sign In
+              </Link>
+            </Button>
+
+            <Button
+              asChild
+              className="w-full bg-linear-to-r from-primary via-secondary to-primary bg-size-[200%_100%] hover:bg-position-[100%_0] shadow-xl shadow-primary/40 dark:shadow-primary/60 hover:shadow-2xl hover:shadow-secondary/50 dark:hover:shadow-secondary/70 transition-all duration-700 font-bold rounded-xl"
+            >
+              <Link
+                href="/resume/create"
+                className="flex items-center justify-center space-x-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Create Resume</span>
+                <ChevronRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+// Desktop Navigation Link - Subtle hover effects
+function NavLink({
+  href,
+  children,
+  icon,
+}: {
+  href: string;
+  children: React.ReactNode;
+  icon?: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group relative px-4 py-2.5 rounded-xl text-sm font-medium text-foreground/70 dark:text-cyan-200/90 hover:text-primary dark:hover:text-cyan-300 transition-all duration-300 flex items-center space-x-2 hover:scale-105"
+    >
+      {/* Animated glass background */}
+      <span className="absolute inset-0 bg-linear-to-r from-primary/10 via-secondary/10 to-accent/10 dark:from-cyan-500/20 dark:via-blue-500/20 dark:to-purple-500/20 rounded-xl opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100 transition-all duration-500 border border-transparent group-hover:border-primary/30 dark:group-hover:border-cyan-400/50" />
+
+      {icon && (
+        <span className="relative z-10 text-primary/60 dark:text-cyan-300/80 group-hover:text-primary dark:group-hover:text-cyan-300 group-hover:scale-110 transition-all duration-300">
+          {icon}
+        </span>
+      )}
+      <span className="relative z-10">
+        {children}
+      </span>
+
+      {/* Subtle gradient underline */}
+      <span className="absolute bottom-0 left-1/2 w-0 h-1 bg-linear-to-r from-primary via-secondary to-accent dark:from-cyan-400 dark:via-blue-400 dark:to-purple-400 group-hover:w-4/5 group-hover:left-[10%] transition-all duration-500 rounded-full opacity-80" />
+    </Link>
+  );
+}
+
+// Mobile Navigation Link - Subtle styling
+function MobileNavLink({
+  href,
+  children,
+  onClick,
+  icon,
+}: {
+  href: string;
+  children: React.ReactNode;
+  onClick: () => void;
+  icon?: React.ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      className="group flex items-center space-x-3 px-5 py-4 text-sm font-medium text-foreground/70 dark:text-cyan-200/90 hover:text-primary dark:hover:text-cyan-300 hover:bg-linear-to-r hover:from-primary/15 hover:via-secondary/10 hover:to-accent/15 dark:hover:from-cyan-500/25 dark:hover:via-blue-500/20 dark:hover:to-purple-500/25 rounded-xl transition-all duration-500 border-2 border-transparent hover:border-primary/40 dark:hover:border-cyan-400/60 shadow-sm hover:shadow-xl hover:shadow-primary/30 dark:hover:shadow-cyan-500/50 hover:scale-[1.02]"
+    >
+      {icon && (
+        <span className="text-primary/60 dark:text-cyan-300/80 group-hover:text-primary dark:group-hover:text-cyan-300 group-hover:scale-110 transition-all duration-300">
+          {icon}
+        </span>
+      )}
+      <span className="flex-1">
+        {children}
+      </span>
+      <ChevronRight className="h-4 w-4 text-primary/40 dark:text-cyan-300/50 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500" />
+    </Link>
+  );
+}
